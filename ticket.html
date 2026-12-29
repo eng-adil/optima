@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optima parking ticket</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+body { --display: "DIN Alternate", Bahnschrift, Roboto, "Segoe UI", sans-serif; display: grid; justify-items: center; gap: 18px; padding: 28px 16px; }
+.stub { width: 340px; max-width: 100%; background: var(--paper); border-radius: 6px; overflow: hidden; }
+.stub header { background: var(--blue); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; }
+.stub header b { font: 700 24px var(--display); }
+.pad { padding: 18px 20px 20px; }
+.no { font-size: 46px; }
+dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 12px 0 0; }
+dd { margin: 0; font: 700 18px var(--display); text-align: right; }
+.tear { border-top: 3px dashed var(--line); padding-top: 20px; text-align: center; }
+.tear h1 { font-size: 27px; }
+.tear p { margin: 8px 0 12px; }
+.tear a { display: block; }
+.tear svg { width: 210px; display: block; margin: 0 auto; }
+.missing { border: 2px dashed var(--line); padding: 40px 16px; color: var(--muted); }
+.print { min-height: 48px; padding: 0 24px; border: 2px solid var(--blue); border-radius: 8px; background: var(--paper); color: var(--blue); font: 700 18px var(--display); }
+@media print { body { background: #fff; padding: 0; } .print { display: none; } .stub { border: 1px solid #999; } * { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<article class="stub">
+  <header><b>Parking ticket</b><span id="place"></span></header>
+  <div class="pad">
+    <div class="no num" id="no">A-4827</div>
+    <dl><dt>Arrived</dt><dd>3:10 pm</dd><dt>Normal price</dt><dd id="fee"></dd></dl>
+  </div>
+  <div class="pad tear">
+    <h1>Find your best time to leave</h1>
+    <p>Scan, pick a quiet time, and pay less.</p>
+    <div id="qr"></div>
+    <p class="sim-note">Concept mockup with simulated data</p>
+  </div>
+</article>
+<button class="print" onclick="print()">Print ticket</button>
+<script src="config.js"></script>
+<script src="qr.js"></script>
+<script>
+const F = window.OPTIMA, no = document.getElementById("no").textContent;
+document.getElementById("place").textContent = F.place;
+document.getElementById("fee").textContent = "QR " + F.parkingFee;
+// Use the published address if it is set, or this page's own web address.
+const base = F.siteUrl || (location.protocol.startsWith("http") ? new URL(".", location).href : "");
+const link = base && new URL("index.html?t=" + no, base).href;
+document.getElementById("qr").innerHTML = link
+  ? `<a href="${link}">${qrSvg(link)}</a>`
+  : '<p class="missing">The QR code appears once the demo is published.</p>';
+</script>
+</body>
+</html>

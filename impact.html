@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optima: the impact</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="impact.css">
+</head>
+<body>
+<header>
+  <span class="logo"><b aria-hidden="true">P</b> Optima</span>
+  <span id="place"></span>
+</header>
+
+<main>
+  <h1>Same cars, same exit, far less idling</h1>
+  <p class="lead" id="lead"></p>
+
+  <section class="controls" aria-label="Simulation settings">
+    <label for="follow">Drivers who follow their time <b class="num" id="followText"></b></label>
+    <input type="range" id="follow" min="0" max="100" step="5">
+    <fieldset>
+      <legend>Optima gives followers</legend>
+      <label><input type="radio" name="mode" value="different" checked> Different times</label>
+      <label><input type="radio" name="mode" value="same"> Same time for everyone</label>
+    </fieldset>
+    <button id="play">Pause</button>
+  </section>
+
+  <section class="roads">
+    <div class="road" data-side="today">
+      <h2><i class="key today"></i>Today</h2>
+      <canvas role="img" aria-label="Animation of cars queuing at the exit today"></canvas>
+      <p class="counts"></p>
+    </div>
+    <div class="road" data-side="optima">
+      <h2><i class="key optima"></i>With Optima</h2>
+      <canvas role="img" aria-label="Animation of cars queuing at the exit with Optima"></canvas>
+      <p class="counts"></p>
+    </div>
+  </section>
+  <p class="sim-note">Each block is 5 cars with the engine running. Time since the rush began: <b class="num" id="simClock"></b></p>
+
+  <div class="grid">
+    <section class="card">
+      <h2>One rush, average of 20 simulated runs</h2>
+      <table id="results">
+        <thead><tr><th></th><th>Today</th><th>With Optima</th><th>Change</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="verdict"></p>
+    </section>
+
+    <section class="card">
+      <h2>Cars queuing at the exit</h2>
+      <p class="legend"><span><i class="key today"></i>Today</span><span><i class="key optima"></i>With Optima</span></p>
+      <div class="chart" id="queueChart"></div>
+      <details><summary>Show as a table</summary><table id="queueTable"></table></details>
+    </section>
+
+    <section class="card wide">
+      <h2>AI forecast: cars that want to leave, every 15 minutes</h2>
+      <p id="forecastText"></p>
+      <div class="chart" id="forecastChart"></div>
+      <details><summary>Show as a table</summary><table id="forecastTable"></table></details>
+    </section>
+
+    <section class="card">
+      <h2>Is the forecast better than a simple average?</h2>
+      <table id="errors"></table>
+      <p class="sim-note" id="errorsNote"></p>
+    </section>
+
+    <section class="card">
+      <h2>What if Optima guesses the follow rate wrong?</h2>
+      <p id="learnText"></p>
+      <table id="learning"></table>
+    </section>
+  </div>
+</main>
+<footer class="sim-note">Concept mockup. Every number on this page comes from a simulation or synthetic data with our own assumptions, not from a real car park. Fuel and CO2 cover idling at the exit only.</footer>
+<div id="tip" role="status" hidden></div>
+
+<script src="config.js"></script>
+<script src="data/forecast.js"></script>
+<script src="sim.js"></script>
+<script src="impact.js"></script>
+</body>
+</html>

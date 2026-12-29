@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optima: simulation test</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  main { max-width: 860px; margin: 0 auto; padding: 24px; background: var(--paper); min-height: 100vh; }
+  table { border-collapse: collapse; width: 100%; margin: 18px 0; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  .pass { color: var(--green); font-weight: 700; }
+  .fail { color: var(--red); font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Simulation test</h1>
+  <p>Compares <code>sim.js</code> with the numbers from our separate planning simulation. Each result must be within 1 minute. Each is the average of 20 random rushes.</p>
+  <p id="summary" class="num" style="font-size:24px"></p>
+  <table>
+    <thead><tr><th>Check</th><th>Expected</th><th>Got</th><th>Result</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+<script src="config.js"></script>
+<script src="sim.js"></script>
+<script>
+const checks = [];
+const near = (name, expected, got, limit, unit) =>
+  checks.push({ name, expected: `${expected} ${unit}`, got: `${got.toFixed(1)} ${unit}`, ok: Math.abs(got - expected) <= limit });
+
+// Idling minutes from the table in the build brief.
+const planning = { same: { 0: 16.7, 30: 11.7, 60: 6.7, 90: 12.0 }, different: { 0: 16.7, 30: 7.7, 60: 2.2, 90: 0.9 } };
+for (const mode in planning) for (const pct in planning[mode])
+  near(`${mode} time, ${pct}% follow`, planning[mode][pct], OptimaSim.average({ follow: pct / 100, mode }).idleMin, 1, "min");
+
+near("Today's CO2", 617, OptimaSim.average({ follow: 0, mode: "same" }).co2, 40, "kg");
+
+// Rules that must hold in every rush.
+const cars = OptimaSim.runOnce({ follow: 0.6, mode: "different" });
+const rule = (name, ok) => checks.push({ name, expected: "true", got: String(ok), ok });
+rule("Every car leaves", cars.length === OPTIMA.rushCars && cars.every(c => Number.isFinite(c.out)));
+rule("No car leaves before it arrives", cars.every(c => c.out >= c.arrive));
+rule("The exit never beats its capacity", cars.every((c, i) => !i || c.out - cars[i - 1].out >= 1 / OPTIMA.carsPerMin - 1e-9));
+
+const passed = checks.filter(c => c.ok).length;
+document.getElementById("summary").textContent = `${passed} of ${checks.length} checks passed`;
+document.getElementById("rows").innerHTML = checks.map(c =>
+  `<tr><td>${c.name}</td><td>${c.expected}</td><td>${c.got}</td><td class="${c.ok ? "pass" : "fail"}">${c.ok ? "Pass" : "Fail"}</td></tr>`).join("");
+</script>
+</body>
+</html>

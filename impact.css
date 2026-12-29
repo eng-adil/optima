@@ -1,0 +1,67 @@
+/* Amber = without Optima, maroon = with Optima. --blue is the maroon brand colour. */
+:root { --today: #c77d0a; --optima: var(--blue); }
+header { background: var(--blue); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 12px 28px; }
+.logo { font: 700 22px var(--display); display: flex; align-items: center; gap: 10px; }
+.logo b { background: #fff; color: var(--blue); border-radius: 5px; width: 30px; height: 30px; display: grid; place-items: center; }
+main { max-width: 1240px; margin: 0 auto; padding: 22px 28px; }
+footer { max-width: 1240px; margin: 0 auto; padding: 0 28px 28px; }
+h1 { font-size: 34px; }
+h2 { font-size: 20px; }
+p { margin: 8px 0; }
+.lead { font-size: 18px; max-width: 75ch; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; background: var(--paper); border-radius: 16px; padding: 14px 18px; margin: 16px 0; }
+.controls b { font-size: 24px; display: inline-block; min-width: 2.6em; text-align: right; }
+.controls input[type=range] { flex: 1 1 130px; accent-color: var(--blue); height: 28px; }
+fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
+legend { float: left; padding: 0; margin-right: 4px; }
+input[type=radio] { accent-color: var(--blue); }
+fieldset label { min-height: 32px; display: flex; align-items: center; gap: 6px; }
+#play { min-width: 92px; min-height: 44px; border: 0; border-radius: 16px; background: var(--blue); color: #fff; font: 700 17px var(--display); }
+#play:hover { background: var(--blue-dark); }
+
+.roads { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.road { background: var(--paper); border-radius: 16px; padding: 14px 18px; min-width: 0; }
+.road canvas { display: block; width: 100%; height: 132px; margin: 10px 0; }
+.counts { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; }
+.counts b { font: 700 22px var(--display); font-variant-numeric: tabular-nums; }
+.key { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 8px; }
+.key.today { background: var(--today); }
+.key.optima { background: var(--optima); }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.card { background: var(--paper); border-radius: 16px; padding: 16px 18px; min-width: 0; }
+.wide { grid-column: 1 / -1; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 7px 6px; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; font-weight: 400; }
+thead th { color: var(--muted); font-size: 15px; font-weight: 600; }
+#results td { font-size: 18px; }
+#results td:nth-child(3) { font-weight: 700; }
+details { margin-top: 8px; }
+summary { cursor: pointer; color: var(--blue); }
+details table { font-size: 15px; }
+.legend { display: flex; gap: 20px; }
+
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { font: 13px var(--body); fill: var(--muted); font-variant-numeric: tabular-nums; }
+.chart .strong { fill: var(--ink); font-weight: 600; }
+.chart .gridline { stroke: var(--line); stroke-width: 1; }
+.chart .limit { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .line.today { stroke: var(--today); }
+.chart .line.optima { stroke: var(--optima); }
+.chart .bar { fill: var(--today); }
+.chart .bar.over { fill: var(--ink); }
+.chart .hit { fill: transparent; }
+.chart .hit:hover { fill: rgba(43, 26, 31, .07); }
+.chart .playhead { stroke: var(--ink); stroke-width: 1; }
+#tip { position: fixed; z-index: 5; pointer-events: none; background: var(--ink); color: #fff; padding: 7px 11px; border-radius: 6px; font-size: 15px; white-space: pre-line; }
+
+@media (max-width: 860px) {
+  main { padding: 16px; }
+  .roads, .grid { grid-template-columns: 1fr; }
+  h1 { font-size: 28px; }
+  .chart { overflow-x: auto; }
+  .chart svg { min-width: 560px; }
+}

@@ -1,0 +1,141 @@
+/* Driver website. One idea per screen, filling a phone or a laptop.
+   Lettering follows road signs: DIN on Apple devices and Windows, Roboto on Android. */
+body { --display: "DIN Alternate", Bahnschrift, Roboto, "Segoe UI", sans-serif; --side: clamp(20px, 5vw, 72px);
+  --field: var(--blue); min-height: 100vh; min-height: 100dvh; position: relative; display: flex; flex-direction: column; background: var(--paper); }
+body[data-view="start"], body[data-view="result"] { background: var(--field); color: #fff; }
+body[data-result="on_time"][data-view="result"] { --field: var(--green); }
+.defs { position: absolute; width: 0; height: 0; }
+
+header { background: var(--field); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 14px var(--side); }
+.logo { font: 700 24px var(--display); display: flex; align-items: center; gap: 10px; }
+.logo b { background: #fff; color: var(--field); border-radius: 6px; width: 32px; height: 32px; display: grid; place-items: center; }
+.clock { font-size: 20px; }
+main, section { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+section[hidden] { display: none; }
+footer { padding: 8px var(--side) 14px; }
+[data-view="start"] footer, [data-view="result"] footer { color: #fff; opacity: .8; }
+h1 { font-size: clamp(38px, 5.4vw, 76px); line-height: 1.02; text-wrap: balance; }
+p { margin: 0; }
+.big { font-size: clamp(84px, 30vw, 136px); line-height: .92; letter-spacing: -.02em; white-space: nowrap; }
+small.ap { font-size: .4em; letter-spacing: 0; white-space: pre; }
+
+.primary, .secondary { width: 100%; min-height: 68px; border-radius: 14px; font: 700 24px var(--display); border: 0; }
+.primary { background: #fff; color: var(--field); }
+.primary:hover { background: var(--blue-soft); }
+.secondary { background: var(--paper); color: var(--blue); border: 2px solid var(--blue); min-height: 58px; font-size: 21px; }
+
+/* 1. The rush, drawn as cars */
+#view-start { padding: 6px var(--side) 10px; gap: 14px; }
+#rush { flex: 1 1 300px; min-height: 210px; width: 100%; color: #f3cfd8; font-family: var(--display); }
+#rush text { fill: #fff; font-size: 13px; }
+#rush .peak { color: var(--yellow); }
+#rush .call { fill: var(--yellow); font-size: 36px; font-weight: 700; }
+.offer { font: 700 24px var(--display); margin-bottom: 12px; }
+@media (prefers-reduced-motion: no-preference) {
+  #rush .peak use { animation: arrive .25s backwards; animation-delay: calc(var(--i) * 28ms); }
+  .boom { animation: lift 1s .25s cubic-bezier(.3, 0, .2, 1) backwards; }
+}
+@keyframes arrive { from { opacity: 0; translate: -14px 0; } }
+@keyframes lift { from { transform: rotate(0); } }
+
+/* 2. Times: darker means cheaper, maroon is our suggestion */
+#view-slots { padding: 18px var(--side) 6px; gap: 16px; }
+#view-slots h1 { font-size: clamp(32px, 4vw, 54px); }
+.ask { display: grid; gap: 14px; }
+.want { display: flex; justify-content: space-between; align-items: center; background: var(--ground); border-radius: 14px; padding: 6px; font-size: 19px; }
+.want b { font-size: 27px; }
+.want button { width: 56px; height: 52px; border: 0; border-radius: 10px; background: var(--paper); font-size: 30px; line-height: 1; color: var(--blue); }
+#slots { list-style: none; margin: 0; padding: 0; flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 144px; grid-auto-rows: minmax(86px, 1fr); gap: 8px; }
+#slots li { display: grid; }
+#slots .top { grid-column: 1 / -1; }
+.slot { position: relative; text-align: left; border: 0; border-radius: 12px; padding: 11px clamp(8px, 3vw, 14px); background: var(--ground); display: flex; flex-direction: column; justify-content: space-between; }
+.slot time { font: 700 clamp(23px, 8vw, 38px)/1 var(--display); font-variant-numeric: tabular-nums; }
+.slot b { font: 700 clamp(16px, 1.6vw, 24px)/1.15 var(--display); }
+.slot.off50 { background: #bfe5d0; color: #0a4a2f; }
+.slot.off25 { background: var(--green-soft); color: #0a4a2f; }
+.slot.best { background: var(--blue); color: #fff; padding: 14px 18px; }
+.slot.best time { font-size: clamp(56px, 18vw, 84px); }
+.slot.best b { font-size: clamp(22px, 2.2vw, 32px); }
+.slot:not(:disabled):hover { box-shadow: inset 0 0 0 3px var(--blue); }
+.slot.best:hover { background: var(--blue-dark); }
+.slot:disabled { cursor: not-allowed; color: var(--muted); background: repeating-linear-gradient(-55deg, var(--stripe-a) 0 9px, var(--stripe-b) 9px 18px); }
+.slot:disabled time { text-decoration: line-through 3px; }
+.slot:disabled .ap { display: inline-block; text-decoration: none; }
+.tag { position: absolute; right: 0; top: 0; background: var(--yellow); color: var(--ink); font: 700 clamp(17px, 1.6vw, 24px) var(--display); padding: 8px 16px; border-radius: 0 12px 0 12px; }
+
+/* 3. The driver's own minute */
+.minute { background: var(--field); color: #fff; padding: 10px var(--side) 22px; display: flex; flex-direction: column; justify-content: center; flex: 1; }
+.minute h1 { font-size: clamp(28px, 3vw, 44px); }
+#window { font-size: 18px; }
+.road { position: relative; height: 44px; margin: 18px 0 12px; border-block: 3px solid #ffffff66; background: linear-gradient(90deg, #fff 60%, transparent 0) 0 50% / 38px 3px repeat-x; }
+.road .car { position: absolute; left: 0; top: 4px; width: 70px; height: 30px; color: var(--yellow); }
+.road i { position: absolute; right: 0; top: -9px; width: 9px; height: 56px; border-radius: 5px; background: repeating-linear-gradient(#fff 0 9px, var(--red) 9px 18px); }
+.count { font: 700 25px var(--display); }
+.plan { padding: 16px var(--side) 4px; display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+.facts { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.facts div { background: var(--ground); border-radius: 12px; padding: 12px 14px; }
+.facts dt { font-size: 16px; }
+.facts dd { margin: 4px 0 0; font-size: clamp(27px, 9.4vw, 44px); line-height: 1; white-space: nowrap; }
+.facts s { font-size: .46em; font-weight: 400; color: var(--muted); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.demo { border: 2px dashed var(--line); border-radius: 12px; padding: 10px 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.demo p { grid-column: 1 / -1; color: var(--muted); font-size: 15px; }
+.demo button { min-height: 46px; border: 0; border-radius: 8px; background: var(--ground); }
+
+/* 4. At the barrier */
+#view-result { padding: 6px var(--side) 12px; justify-content: space-between; gap: 12px; }
+.gate { flex: 1 1 200px; min-height: 0; width: 100%; overflow: visible; }
+.boom { transform-origin: 62px 113px; transform: rotate(-58deg); }
+.paid { display: grid; gap: 10px; }
+#resText { font-size: 20px; margin-bottom: 8px; }
+
+/* Short phones, or a browser with its toolbars showing */
+@media (max-width: 839px) and (max-height: 720px) {
+  header { padding-block: 9px; }
+  footer { padding-block: 4px 8px; }
+  #view-slots { padding-top: 12px; gap: 10px; }
+  #view-slots h1 { font-size: min(7.2vw, 28px); white-space: nowrap; }
+  .ask { gap: 8px; }
+  .want { padding: 4px; }
+  .want button { height: 48px; }
+  #slots { grid-template-rows: 118px; grid-auto-rows: minmax(74px, 1fr); }
+  .big { font-size: clamp(76px, 25vw, 104px); }
+  .minute { padding-block: 4px 12px; }
+  .road { margin: 10px 0 8px; }
+  .plan { padding-top: 10px; gap: 8px; }
+  .facts div { padding: 8px 12px; }
+  .secondary { min-height: 50px; }
+  .demo { padding: 6px 10px 8px; gap: 5px 8px; }
+  .primary { min-height: 60px; }
+}
+
+/* Laptop: two halves side by side instead of one thin column */
+@media (min-width: 840px) {
+  .big { font-size: clamp(116px, 15vw, 210px); }
+  .slot time { font-size: clamp(31px, 3.4vw, 52px); }
+  .slot.best time { font-size: clamp(68px, 9vw, 132px); }
+  .facts dd { font-size: clamp(36px, 4.4vw, 68px); }
+  #view-start { display: grid; grid-template-columns: 5fr 7fr; grid-template-rows: 1fr 1fr; column-gap: 5vw; }
+  #view-start[hidden] { display: none; }
+  #view-start h1 { align-self: end; }
+  #rush { grid-column: 2; grid-row: 1 / 3; height: 100%; max-height: calc(100dvh - 118px); }
+  .act { grid-column: 1; grid-row: 2; }
+  .act .primary, .paid .primary { max-width: 420px; }
+  .offer { font-size: 30px; margin: 8px 0 22px; }
+  .ask { grid-template-columns: 1fr minmax(320px, 400px); align-items: center; }
+  #slots { grid-template-columns: 2.1fr repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 12px; }
+  #slots .top { grid-column: 1; grid-row: 1 / 4; }
+  .slot { padding: 18px 20px; }
+  .slot.best { padding: 28px 32px; justify-content: center; gap: 14px; }
+  #view-pass { flex-direction: row; }
+  [data-view="pass"] footer { position: absolute; bottom: 0; color: #fff; opacity: .8; }
+  .minute { flex: 7; }
+  .plan { flex: 5; }
+  .facts { grid-template-columns: 1fr; }
+  .facts div { padding: 20px 24px; }
+  .facts dt { font-size: 20px; }
+  .count { font-size: 34px; }
+  #view-result { flex-direction: row-reverse; align-items: center; gap: 5vw; }
+  .paid, .gate { flex: 1; }
+  .gate { max-height: calc(100dvh - 130px); }
+}

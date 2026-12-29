@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optima: choose when to leave</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="driver.css">
+</head>
+<body data-view="start">
+<svg class="defs" aria-hidden="true">
+  <symbol id="car" viewBox="0 0 28 14">
+    <rect width="28" height="14" rx="5" fill="currentColor"/>
+    <path d="M17 2.6h2.6q1.8 4.4 0 8.8H17zM5 3h2v8H5q-1.1-4 0-8z" fill="var(--blue-dark)"/>
+  </symbol>
+</svg>
+<header>
+  <span class="logo"><b aria-hidden="true">P</b> Optima</span>
+  <span class="clock num" id="clock"></span>
+</header>
+
+<main>
+  <section id="view-start">
+    <h1>Find your best time to leave</h1>
+    <svg id="rush" role="img"></svg>
+    <div class="act">
+      <p class="offer" id="offer"></p>
+      <button class="primary" data-go="slots">Choose when to leave</button>
+    </div>
+  </section>
+
+  <section id="view-slots" hidden>
+    <div class="ask">
+      <h1>When do you want to leave?</h1>
+      <div class="want">
+        <button id="earlier" aria-label="15 minutes earlier">&minus;</button>
+        <span>Around <b class="num" id="wantTime"></b></span>
+        <button id="later" aria-label="15 minutes later">+</button>
+      </div>
+    </div>
+    <ol id="slots"></ol>
+  </section>
+
+  <section id="view-pass" hidden>
+    <div class="minute">
+      <h1>Drive out at</h1>
+      <p class="big num" id="exitTime"></p>
+      <p id="window"></p>
+      <div class="road" aria-hidden="true"><svg class="car" id="roadCar"><use href="#car"/></svg><i></i></div>
+      <p class="count" id="countdown"></p>
+    </div>
+    <div class="plan">
+      <dl class="facts">
+        <div><dt>Walk to your car at</dt><dd class="num" id="walkTime"></dd></div>
+        <div><dt>You pay</dt><dd class="num" id="pay"></dd></div>
+      </dl>
+      <button class="secondary" data-go="slots">Change my time</button>
+      <div class="demo">
+        <p>Demo: what happens at the barrier?</p>
+        <button data-result="on_time">Leave on time</button>
+        <button data-result="missed">Leave late</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-result" hidden>
+    <svg class="gate" viewBox="0 -112 320 320" aria-hidden="true">
+      <g class="boom"><rect x="52" y="104" width="256" height="18" rx="9" fill="#fff"/><path d="M96 104h26l-9 18H87zM154 104h26l-9 18h-26zM212 104h26l-9 18h-26zM270 104h26l-9 18h-26z" fill="var(--red)"/></g>
+      <rect x="26" y="88" width="50" height="112" rx="9" fill="var(--paper)"/><circle cx="51" cy="113" r="10" fill="var(--yellow)"/>
+      <path d="M0 203h320" stroke="#fff" stroke-width="7" stroke-dasharray="34 20"/>
+    </svg>
+    <div class="paid">
+      <h1 id="resTitle"></h1>
+      <p class="big num" id="resPay"></p>
+      <p id="resText"></p>
+      <button class="primary" id="restart">Start the demo again</button>
+    </div>
+  </section>
+</main>
+<footer class="sim-note">Concept mockup with simulated data</footer>
+<script src="config.js"></script>
+<script src="data/forecast.js"></script>
+<script src="driver.js"></script>
+</body>
+</html>

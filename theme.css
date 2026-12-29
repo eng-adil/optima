@@ -1,0 +1,27 @@
+/* Shared look for every Optima page: Doha maroon on warm white, chosen by the team.
+   --blue is the main brand colour. It kept its old name so other pages did not break. */
+:root {
+  --ink: #2b1a1f;
+  --muted: #6f5c60;
+  --paper: #fffdfb;
+  --ground: #efe8e4;
+  --line: #d8cac4;
+  --blue: #8a1538;
+  --blue-dark: #650e28;
+  --blue-soft: #f6e8ec;
+  --yellow: #e6ac34;
+  --green: #12734a;
+  --green-soft: #ddf2e7;
+  --red: #a92b2b;
+  --stripe-a: #e6dcd8;
+  --stripe-b: #f3edea;
+  --display: "Segoe UI", system-ui, Roboto, sans-serif;
+  --body: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 17px/1.45 var(--body); }
+h1, h2, .num { font-family: var(--display); font-weight: 700; line-height: 1.1; margin: 0; }
+.num { font-variant-numeric: tabular-nums; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.sim-note { color: var(--muted); font-size: 14px; }
